@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>zynaps.site — Downloads</title>
-  <meta name="description" content="Download Synapse X, Synapse Y, SynapseVPN and SynapseWAVEs for Windows and Android." />
+  <meta name="description" content="Download Synapse X, Synapse Y, SynapseVPN, SynapseWAVEs and Synapse Browser for Windows and Android." />
   <link rel="icon" href="Gemini_Generated_Image_wgi2nnwgi2nnwgi2-Photoroom.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -60,6 +60,11 @@
     body[data-app="vpn"] {
       --accent: #3b82f6; --accent-2: #22d3ee; --accent-hover: #2563eb;
       --accent-soft: rgba(59,130,246,.13); --accent-line: rgba(59,130,246,.38); --glow: rgba(59,130,246,.45);
+    }
+    /* Synapse Browser — Teal */
+    body[data-app="browser"] {
+      --accent: #14b8a6; --accent-2: #5eead4; --accent-hover: #0d9488;
+      --accent-soft: rgba(20,184,166,.13); --accent-line: rgba(20,184,166,.38); --glow: rgba(20,184,166,.45);
     }
     /* SynapseWAVEs — Green */
     body[data-app="waves"] {
@@ -162,6 +167,7 @@
 
     /* Home: app cards, each in its own app color */
     .apps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .app-card.wide { grid-column: 1 / -1; }
     .app-card {
       position: relative;
       display: flex;
@@ -222,6 +228,7 @@
       box-shadow: 0 8px 22px -12px var(--c);
     }
     .app-card .btn-app:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .app-card.wide .btn-app { flex: 0 1 auto; padding: 0 28px; }
     .app-card .btn-dl {
       width: 42px; height: 42px; padding: 0;
       border: 1px solid var(--border);
@@ -233,6 +240,7 @@
     .terminal .cy { color: #a855f7; }
     .terminal .cv { color: #3b82f6; }
     .terminal .cw { color: #3cb54a; }
+    .terminal .cb { color: #14b8a6; }
     body[data-app="home"] .cta { display: none; }
 
     /* App tabs: tagline sits under the app name, a bit smaller */
@@ -863,6 +871,7 @@
         <button class="tab" role="tab" id="tab-y"   aria-controls="panel-y"   aria-selected="false" tabindex="-1" data-app="y">Synapse Y</button>
         <button class="tab" role="tab" id="tab-vpn" aria-controls="panel-vpn" aria-selected="false" tabindex="-1" data-app="vpn">SynapseVPN</button>
         <button class="tab" role="tab" id="tab-waves" aria-controls="panel-waves" aria-selected="false" tabindex="-1" data-app="waves">SynapseWAVEs</button>
+        <button class="tab" role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false" tabindex="-1" data-app="browser">Synapse Browser</button>
       </nav>
 
       <div class="header-right">
@@ -883,7 +892,7 @@
         <div class="container">
           <div>
             <h1 class="fade">Every Synapse app.<span class="accent">One place.</span></h1>
-            <p class="lead fade">zynaps.site is the official home of the Synapse family — a crosshair toolkit and game hub, a precision typing trainer, a secure WireGuard VPN and a clean audio studio. Pick your tool and download it in seconds.</p>
+            <p class="lead fade">zynaps.site is the official home of the Synapse family — a crosshair toolkit and game hub, a precision typing trainer, a secure WireGuard VPN, a clean audio studio and a private web browser. Pick your tool and download it in seconds.</p>
             <div class="hero-actions fade">
               <a class="btn btn-primary btn-lg js-scroll-apps" href="#apps">
                 <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
@@ -895,7 +904,7 @@
               </a>
             </div>
             <div class="badges fade">
-              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>3 apps</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>5 apps</span>
               <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/></svg>Official downloads</span>
               <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Windows &amp; Android</span>
             </div>
@@ -909,6 +918,7 @@
   <span class="cy">●</span> Synapse Y    <span class="d">typing analytics     </span><span class="cy js-y-version">v2.0.0</span>
   <span class="cv">●</span> SynapseVPN   <span class="d">VPN · PC + Android   </span><span class="cv js-vpn-version">v1.8.0</span>
   <span class="cw">●</span> SynapseWAVEs <span class="d">audio editor + mixer </span><span class="cw js-waves-version">v1.0.0</span>
+  <span class="cb">●</span> Synapse      <span class="d">private web browser  </span><span class="cb js-browser-version">v0.1.2</span>
 
 <span class="p">$</span> zynaps install --all
 <span class="ok">✔ Ready to download</span>
@@ -920,7 +930,7 @@
 
       <div class="strip">
         <div class="container">
-          <span>Synapse X</span><span>Synapse Y</span><span>SynapseVPN</span><span>SynapseWAVEs</span><span>Free downloads</span><span>Windows 10 / 11</span><span>Android</span>
+          <span>Synapse X</span><span>Synapse Y</span><span>SynapseVPN</span><span>SynapseWAVEs</span><span>Synapse Browser</span><span>Free downloads</span><span>Windows 10 / 11</span><span>Android</span>
         </div>
       </div>
 
@@ -929,7 +939,7 @@
           <div class="section-head">
             <p class="eyebrow">The Synapse family</p>
             <h2>Choose your app</h2>
-            <p>Three focused tools, each built to do one job exceptionally well.</p>
+            <p>Five focused tools, each built to do one job exceptionally well.</p>
           </div>
           <div class="apps-grid">
             <article class="app-card" style="--c:#f97316; --c2:#fbbf24; --c3:#ea580c">
@@ -971,6 +981,16 @@
               <div class="row">
                 <button class="btn btn-app js-goto" type="button" data-target="waves">Explore SynapseWAVEs</button>
                 <a class="btn btn-dl js-download js-waves-file" data-app="waves" href="https://github.com/zynaps-site/SynapseWAVEs-releases/releases/latest" aria-label="Download SynapseWAVEs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+              </div>
+            </article>
+            <article class="app-card wide" style="--c:#14b8a6; --c2:#5eead4; --c3:#0d9488">
+              <div class="app-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+              <p class="tag">Private web browser</p>
+              <h3>Synapse Browser</h3>
+              <p>A fast Chromium browser with ad and tracker blocking, a password manager, Spark AI answers and synced bookmarks behind an authenticator app.</p>
+              <div class="row">
+                <button class="btn btn-app js-goto" type="button" data-target="browser">Explore Synapse Browser</button>
+                <a class="btn btn-dl js-download js-browser-file" data-app="browser" href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest" aria-label="Download Synapse Browser"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
               </div>
             </article>
           </div>
@@ -1471,6 +1491,127 @@
       </section>
     </div>
 
+    <!-- ═════════ 5. Synapse Browser — Teal ═════════ -->
+    <div class="panel" id="panel-browser" role="tabpanel" aria-labelledby="tab-browser" hidden>
+      <section class="hero">
+        <div class="container">
+          <div>
+            <h1 class="fade">Synapse Browser<span class="accent">Fast, Private Web Browser</span></h1>
+            <p class="lead fade">Synapse is a free web browser for Windows built on Chromium, so every site works. Shields blocks ads and trackers, a password manager fills your logins, Spark answers questions with AI, and an optional account protected by an authenticator app syncs your bookmarks between PCs.</p>
+            <div class="hero-actions fade">
+              <a class="btn btn-primary btn-lg js-download js-browser-file" data-app="browser" href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">
+                <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>
+                Download Synapse Browser
+              </a>
+              <button class="btn btn-secondary btn-lg js-notes" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+                Release notes
+              </button>
+            </div>
+            <div class="badges fade">
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/></svg>Shields on</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Chromium</span>
+              <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/></svg><span class="js-browser-version">v0.1.2</span></span>
+            </div>
+          </div>
+          <div class="terminal fade" aria-hidden="true">
+            <div class="terminal-bar"><i></i><i></i><i></i><small>synapse</small></div>
+<pre><span class="p">$</span> synapse open "news-site.com"
+<span class="d">Connection ......... </span><span class="ok">https · secure</span>
+<span class="d">Shields ............ </span><span class="ok">on</span>
+<span class="d">Ads blocked ........ </span><span class="hl">14</span>
+<span class="d">Trackers blocked ... </span><span class="hl">9</span>
+
+<span class="p">$</span> synapse spark "summarize this page"
+<span class="ok">✦ Spark is answering…</span>
+
+<span class="p">$</span> synapse sync
+<span class="ok">✔ Bookmarks and shortcuts up to date</span>
+
+<span class="p">$</span> <span class="cursor"></span></pre>
+          </div>
+        </div>
+      </section>
+
+      <div class="strip">
+        <div class="container">
+          <span>Chromium</span><span>Shields</span><span>Ad &amp; tracker blocking</span><span>Password manager</span><span>Spark AI</span><span>Sync</span><span>VPN button</span><span>Auto-updates</span><span>Free</span>
+        </div>
+      </div>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Core features</p>
+            <h2>Browse faster. Keep it private.</h2>
+            <p>Everything you expect from a modern browser, with privacy switched on from the first page you open.</p>
+          </div>
+          <div class="groups">
+            <article class="group">
+              <div class="group-head">
+                <div class="group-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                <div><span class="group-num">01</span><h3>Shields</h3></div>
+              </div>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Ads and trackers blocked</h4><p>Shields blocks ads, trackers and fingerprinting on every site, and upgrades pages to HTTPS. Click the shield to see what was blocked or turn it off for one site.</p></div></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Built-in SynapseVPN button</h4><p>Turn SynapseVPN on and off right from the toolbar.</p></div></li>
+              </ul>
+            </article>
+            <article class="group">
+              <div class="group-head">
+                <div class="group-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+                <div><span class="group-num">02</span><h3>Fast by Default</h3></div>
+              </div>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Starts loading while you type</h4><p>Synapse connects to the site you are typing before you press Enter.</p></div></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Sleeping tabs</h4><p>Tabs you have not used for a while go to sleep and free their memory, then wake up instantly when you click them.</p></div></li>
+              </ul>
+            </article>
+            <article class="group">
+              <div class="group-head">
+                <div class="group-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+                <div><span class="group-num">03</span><h3>Passwords &amp; Autofill</h3></div>
+              </div>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Saves and fills your passwords</h4><p>Synapse offers to save a password when you sign in, and fills it only on the site it belongs to.</p></div></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Cards, addresses and email aliases</h4><p>Encrypted on your PC. Cards and addresses are only filled on secure https pages.</p></div></li>
+              </ul>
+            </article>
+            <article class="group">
+              <div class="group-head">
+                <div class="group-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+                <div><span class="group-num">04</span><h3>Synapse Account</h3></div>
+              </div>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Sync between your PCs</h4><p>Bookmarks, shortcuts and Spark chats follow you to every PC you sign in on. The account is optional.</p></div></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Protected by an authenticator app</h4><p>Every account needs a code from an authenticator app like Google or Microsoft Authenticator, so a password alone is never enough.</p></div></li>
+              </ul>
+            </article>
+            <article class="group">
+              <div class="group-head">
+                <div class="group-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+                <div><span class="group-num">05</span><h3>Spark AI</h3></div>
+              </div>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Ask anything</h4><p>Spark answers your questions with Google's AI in a side panel, without leaving the page. No API key needed.</p></div></li>
+              </ul>
+            </article>
+            <article class="group">
+              <div class="group-head">
+                <div class="group-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div>
+                <div><span class="group-num">06</span><h3>Feels like Home</h3></div>
+              </div>
+              <ul>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Bring your bookmarks</h4><p>One-click import from Chrome, Edge, Brave, Opera, Vivaldi and Firefox.</p></div></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Built-in pages</h4><p>Settings, history (Ctrl+H), bookmarks, downloads (Ctrl+J) and passwords, plus find in page, print and private windows.</p></div></li>
+                <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><div><h4>Updates itself</h4><p>When a new version is out, click Update now and watch the progress. Synapse reopens on the new version.</p></div></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <!-- ───────── Shared CTA (follows the selected app) ───────── -->
     <section class="cta">
       <div class="container">
@@ -1503,6 +1644,7 @@
         <a href="#y">Synapse Y</a>
         <a href="#vpn">SynapseVPN</a>
         <a href="#waves">SynapseWAVEs</a>
+        <a href="#browser">Synapse Browser</a>
         <span class="sep"></span>
         <span class="copy">© <span id="year">2026</span> zynaps.site</span>
       </div>
@@ -1575,6 +1717,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="site.js?v=20261103b"></script>
+  <script src="site.js?v=20261211a"></script>
 </body>
 </html>

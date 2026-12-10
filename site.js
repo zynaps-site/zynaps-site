@@ -18,7 +18,11 @@
     // file, size and notes are filled in from the newest GitHub release (see below).
     waves: { name: 'SynapseWAVEs', file: 'https://github.com/zynaps-site/SynapseWAVEs-releases/releases/latest', size: 'Windows installer',
            cta: 'An Audacity-style audio editor with AudioLab sound, clean mixing and loud exports. Free for Windows 10 / 11.',
-           notes: 'SynapseWAVEs 1.0.0 — audio editor, mixer and 29 effects.' }
+           notes: 'SynapseWAVEs 1.0.0 — audio editor, mixer and 29 effects.' },
+    // file, size and notes are filled in from the newest GitHub release (see below).
+    browser: { name: 'Synapse Browser', file: 'https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest', size: 'Windows installer',
+           cta: 'A fast, private Chromium browser with Shields, a password manager and Spark AI. Free for Windows 10 / 11.',
+           notes: 'Synapse Browser 0.1.2 — first public release.' }
   };
 
   // Synapse X: always link the newest installer from GitHub Releases.
@@ -99,6 +103,25 @@
       }
     })
     .catch(() => { /* keep the link to the releases page */ });
+  // Synapse Browser: always link the newest installer from GitHub Releases.
+  fetch('https://api.github.com/repos/zynaps-site/SynapseBrowser-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(release => {
+      const exe = (release.assets || []).find(a => /\.exe$/i.test(a.name));
+      if (!exe) return;
+      const version = String(release.tag_name || '').replace(/^v/, '');
+      APPS.browser.file = exe.browser_download_url;
+      APPS.browser.size = Math.round(exe.size / 1e6) + ' MB';
+      const firstNote = String(release.body || '').split('\n').map(l => l.replace(/^[-*#]\s*/, '').trim()).filter(Boolean)[0];
+      APPS.browser.notes = 'Synapse Browser ' + version + (firstNote ? ' — ' + firstNote : '');
+      document.querySelectorAll('.js-browser-file').forEach(a => a.href = exe.browser_download_url);
+      document.querySelectorAll('.js-browser-version').forEach(el => el.textContent = 'v' + version);
+      if (current === 'browser') {
+        headerBtn.href = exe.browser_download_url;
+        document.querySelectorAll('.cta .js-download').forEach(a => a.href = exe.browser_download_url);
+      }
+    })
+    .catch(() => { /* keep the link to the releases page */ });
   // SynapseVPN for Android: the newest APK (releases tagged android-v…, never marked "latest",
   // so the Windows download and the PC app's updater keep using the Windows release).
   fetch('https://api.github.com/repos/zynaps-site/SynapseVPN-releases/releases?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
@@ -141,7 +164,7 @@
       if (on) { void p.offsetWidth; p.classList.add('is-entering'); }
     });
 
-    // Switches the color theme (white / orange / purple / blue / green)
+    // Switches the color theme (white / orange / purple / blue / green / teal)
     document.body.dataset.app = id;
 
     // Header button: "Get the apps" on Main, otherwise downloads the selected app
@@ -163,7 +186,7 @@
     if (current !== null && !opts.keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     current = id;
 
-    // Main tab has a clean URL; apps use #x, #y, #vpn, #waves
+    // Main tab has a clean URL; apps use #x, #y, #vpn, #waves, #browser
     const url = isHome ? location.pathname + location.search : '#' + id;
     if ((isHome && location.hash) || (!isHome && location.hash !== '#' + id)) history.replaceState(null, '', url);
   }
