@@ -25,115 +25,98 @@
            notes: 'Synapse Browser 0.1.2 — first public release.' }
   };
 
-  // Synapse X: always link the newest installer from GitHub Releases.
-  fetch('https://api.github.com/repos/zynaps-site/SynapseX-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(release => {
-      const exe = (release.assets || []).find(a => /\.exe$/i.test(a.name));
-      if (!exe) return;
-      const version = String(release.tag_name || '').replace(/^v/, '');
-      APPS.x.file = exe.browser_download_url;
-      APPS.x.size = Math.round(exe.size / 1e6) + ' MB';
-      const firstNote = String(release.body || '').split('\n').map(l => l.replace(/^[-*#]\s*/, '').trim()).filter(Boolean)[0];
-      APPS.x.notes = 'Synapse X ' + version + (firstNote ? ' — ' + firstNote : '');
-      document.querySelectorAll('.js-x-file').forEach(a => a.href = exe.browser_download_url);
-      document.querySelectorAll('.js-x-version').forEach(el => el.textContent = 'v' + version);
-      if (current === 'x') {
-        headerBtn.href = exe.browser_download_url;
-        document.querySelectorAll('.cta .js-download').forEach(a => a.href = exe.browser_download_url);
-      }
-    })
-    .catch(() => { /* keep the link to the releases page */ });
+  // ---- Live downloads: the newest GitHub release of every app ----
+  // Each check skips every cache (a unique ?t= and cache: 'no-store') and sends the last ETag,
+  // so a new release shows on the next load instead of after GitHub's or the browser's cache
+  // runs out. GitHub allows 60 API calls an hour per internet address (shared by everyone on a
+  // VPN like Cloudflare WARP), and unsigned-in "unchanged" answers count too, so the page asks
+  // once per load and again when you come back to it (at most every 30 s), never on a timer.
+  // The last answer is kept in localStorage: when GitHub refuses (limit reached), the page still
+  // shows the newest version it has seen instead of an old built-in one.
+  const REPOS = {
+    x:     'zynaps-site/SynapseX-releases',
+    y:     'zynaps-site/SynapseY-releases',
+    vpn:   'zynaps-site/SynapseVPN-releases',
+    waves: 'zynaps-site/SynapseWAVEs-releases',
+    browser: 'zynaps-site/SynapseBrowser-releases'
+  };
+  const RECHECK_AFTER = 30000;
+  let lastCheck = 0;
+  const memo = {};   // api path -> { etag, data }
+  const memoKey = path => 'zs-gh:' + path;
 
-  // Synapse Y: always link the newest installer from GitHub Releases.
-  fetch('https://api.github.com/repos/zynaps-site/SynapseY-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(release => {
-      const exe = (release.assets || []).find(a => /\.exe$/i.test(a.name));
-      if (!exe) return;
-      const version = String(release.tag_name || '').replace(/^v/, '');
-      APPS.y.file = exe.browser_download_url;
-      APPS.y.size = Math.round(exe.size / 1e6) + ' MB';
-      const firstNote = String(release.body || '').split('\n').map(l => l.replace(/^[-*#]\s*/, '').trim()).filter(Boolean)[0];
-      APPS.y.notes = 'Synapse Y ' + version + (firstNote ? ' — ' + firstNote : '');
-      document.querySelectorAll('.js-y-file').forEach(a => a.href = exe.browser_download_url);
-      document.querySelectorAll('.js-y-version').forEach(el => el.textContent = 'v' + version);
-      if (current === 'y') {
-        headerBtn.href = exe.browser_download_url;
-        document.querySelectorAll('.cta .js-download').forEach(a => a.href = exe.browser_download_url);
-      }
-    })
-    .catch(() => { /* keep the link to the releases page */ });
+  function cached(path) {
+    if (memo[path]) return memo[path];
+    try { const v = JSON.parse(localStorage.getItem(memoKey(path)) || 'null'); if (v && v.data) memo[path] = v; } catch (e) { /* no storage */ }
+    return memo[path] || null;
+  }
 
-  // SynapseVPN: always link the newest installer from GitHub Releases.
-  fetch('https://api.github.com/repos/zynaps-site/SynapseVPN-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(release => {
-      const exe = (release.assets || []).find(a => /\.exe$/i.test(a.name));
-      if (!exe) return;
-      const version = String(release.tag_name || '').replace(/^v/, '');
-      APPS.vpn.file = exe.browser_download_url;
-      APPS.vpn.size = Math.round(exe.size / 1e6) + ' MB';
-      const firstNote = String(release.body || '').split('\n').map(l => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean)[0];
-      APPS.vpn.notes = 'SynapseVPN ' + version + (firstNote ? ' — ' + firstNote : '');
-      document.querySelectorAll('.js-vpn-file').forEach(a => a.href = exe.browser_download_url);
-      document.querySelectorAll('.js-vpn-version').forEach(el => el.textContent = 'v' + version);
-      if (current === 'vpn') {
-        headerBtn.href = exe.browser_download_url;
-        document.querySelectorAll('.cta .js-download').forEach(a => a.href = exe.browser_download_url);
-      }
-    })
-    .catch(() => { /* keep the link to the releases page */ });
-  // SynapseWAVEs: always link the newest installer from GitHub Releases.
-  fetch('https://api.github.com/repos/zynaps-site/SynapseWAVEs-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(release => {
-      const exe = (release.assets || []).find(a => /\.exe$/i.test(a.name));
-      if (!exe) return;
-      const version = String(release.tag_name || '').replace(/^v/, '');
-      APPS.waves.file = exe.browser_download_url;
-      APPS.waves.size = Math.round(exe.size / 1e6) + ' MB';
-      const firstNote = String(release.body || '').split('\n').map(l => l.replace(/^[-*#]\s*/, '').trim()).filter(Boolean)[0];
-      APPS.waves.notes = 'SynapseWAVEs ' + version + (firstNote ? ' — ' + firstNote : '');
-      document.querySelectorAll('.js-waves-file').forEach(a => a.href = exe.browser_download_url);
-      document.querySelectorAll('.js-waves-version').forEach(el => el.textContent = 'v' + version);
-      if (current === 'waves') {
-        headerBtn.href = exe.browser_download_url;
-        document.querySelectorAll('.cta .js-download').forEach(a => a.href = exe.browser_download_url);
-      }
-    })
-    .catch(() => { /* keep the link to the releases page */ });
-  // Synapse Browser: always link the newest installer from GitHub Releases.
-  fetch('https://api.github.com/repos/zynaps-site/SynapseBrowser-releases/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(release => {
-      const exe = (release.assets || []).find(a => /\.exe$/i.test(a.name));
-      if (!exe) return;
-      const version = String(release.tag_name || '').replace(/^v/, '');
-      APPS.browser.file = exe.browser_download_url;
-      APPS.browser.size = Math.round(exe.size / 1e6) + ' MB';
-      const firstNote = String(release.body || '').split('\n').map(l => l.replace(/^[-*#]\s*/, '').trim()).filter(Boolean)[0];
-      APPS.browser.notes = 'Synapse Browser ' + version + (firstNote ? ' — ' + firstNote : '');
-      document.querySelectorAll('.js-browser-file').forEach(a => a.href = exe.browser_download_url);
-      document.querySelectorAll('.js-browser-version').forEach(el => el.textContent = 'v' + version);
-      if (current === 'browser') {
-        headerBtn.href = exe.browser_download_url;
-        document.querySelectorAll('.cta .js-download').forEach(a => a.href = exe.browser_download_url);
-      }
-    })
-    .catch(() => { /* keep the link to the releases page */ });
+  // Resolves with { data, changed } (data null when GitHub can't be reached right now).
+  function githubLive(path) {
+    const known = cached(path);
+    const headers = { Accept: 'application/vnd.github+json' };
+    if (known && known.etag) headers['If-None-Match'] = known.etag;
+    const sep = path.indexOf('?') < 0 ? '?' : '&';
+    return fetch('https://api.github.com/repos/' + path + sep + 't=' + Date.now(), { headers: headers, cache: 'no-store' })
+      .then(r => {
+        if (r.status === 304 && known) return { data: known.data, changed: false };
+        if (!r.ok) return { data: known ? known.data : null, changed: false };
+        return r.json().then(data => {
+          const entry = { etag: r.headers.get('ETag') || '', data: data };
+          memo[path] = entry;
+          try { localStorage.setItem(memoKey(path), JSON.stringify(entry)); } catch (e) { /* full or blocked */ }
+          return { data: data, changed: true };
+        });
+      })
+      .catch(() => ({ data: known ? known.data : null, changed: false }));
+  }
+
+  function applyRelease(id, release) {
+    const exe = (release && release.assets || []).find(a => /\.exe$/i.test(a.name));
+    if (!exe) return;
+    const app = APPS[id];
+    const version = String(release.tag_name || '').replace(/^v/, '');
+    app.file = exe.browser_download_url;
+    app.size = Math.round(exe.size / 1e6) + ' MB';
+    const firstNote = String(release.body || '').split('\n').map(l => l.replace(/^[-*#]\s*/, '').trim()).filter(Boolean)[0];
+    app.notes = app.name + ' ' + version + (firstNote ? ' — ' + firstNote : '');
+    document.querySelectorAll('.js-' + id + '-file').forEach(a => a.href = exe.browser_download_url);
+    document.querySelectorAll('.js-' + id + '-version').forEach(el => el.textContent = 'v' + version);
+    if (current === id) {
+      headerBtn.href = exe.browser_download_url;
+      document.querySelectorAll('.cta .js-download').forEach(a => a.href = exe.browser_download_url);
+    }
+  }
+
   // SynapseVPN for Android: the newest APK (releases tagged android-v…, never marked "latest",
   // so the Windows download and the PC app's updater keep using the Windows release).
-  fetch('https://api.github.com/repos/zynaps-site/SynapseVPN-releases/releases?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(list => {
-      for (const release of list) {
-        if (release.draft || release.prerelease || !/^android-v/.test(release.tag_name || '')) continue;
-        const apk = (release.assets || []).find(a => /.apk$/i.test(a.name));
-        if (apk) { document.querySelectorAll('.js-vpn-apk').forEach(a => a.href = apk.browser_download_url); return; }
-      }
-    })
-    .catch(() => { /* keep the built-in link */ });
+  function applyAndroid(list) {
+    for (const release of list || []) {
+      if (release.draft || release.prerelease || !/^android-v/.test(release.tag_name || '')) continue;
+      const apk = (release.assets || []).find(a => /\.apk$/i.test(a.name));
+      if (apk) { document.querySelectorAll('.js-vpn-apk').forEach(a => a.href = apk.browser_download_url); return; }
+    }
+  }
+
+  function checkReleases(first) {
+    lastCheck = Date.now();
+    Object.keys(REPOS).forEach(id => {
+      const path = REPOS[id] + '/releases/latest';
+      if (first && cached(path)) applyRelease(id, cached(path).data);   // show the last known one at once
+      githubLive(path).then(r => { if (r.data && (r.changed || first)) applyRelease(id, r.data); });
+    });
+    const androidPath = REPOS.vpn + '/releases?per_page=30';
+    if (first && cached(androidPath)) applyAndroid(cached(androidPath).data);
+    githubLive(androidPath).then(r => { if (r.data && (r.changed || first)) applyAndroid(r.data); });
+  }
+
+  // First check right away (after the rest of the page script has set things up), and again
+  // when you come back to the tab.
+  setTimeout(() => checkReleases(true), 0);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastCheck > RECHECK_AFTER) checkReleases(false);
+  });
+
   const HOME = 'home';
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const panels = Array.from(document.querySelectorAll('.panel'));
