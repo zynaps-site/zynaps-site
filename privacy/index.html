@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Privacy, Synapse</title>
+<meta name="description" content="What Synapse keeps on your PC, what is sent, and to whom.">
+<link rel="canonical" href="https://zynaps.site/privacy/">
+<meta property="og:title" content="Privacy, Synapse">
+<meta property="og:description" content="What Synapse keeps on your PC, what is sent, and to whom.">
+<meta property="og:image" content="https://zynaps.site/img/new-tab.png">
+<meta property="og:url" content="https://zynaps.site/privacy/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/logo.svg" alt="" width="1238" height="1735">Synapse</a>
+<nav aria-label="Main"><a href="/#features">Features</a><a href="/#install">Install</a><a href="/#questions">Questions</a><a href="/privacy/">Privacy</a></nav>
+<a class="btn" data-download href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Download</a>
+</div></header>
+<main id="main">
+<article class="text"><h1>Privacy</h1>
+<p class="date">The same text is in the browser, at synapse://privacy.</p>
+<h2>In short</h2>
+<p>Synapse has no account, no ads and no telemetry. It sends nothing about you to its makers.</p>
+<h2>What stays on this PC</h2>
+<p>The history, bookmarks, downloads list, open tabs, settings, the New Tab's shortcuts, notes, city and photographs, sites' zoom, the shield's count and its rules for sites, what you let sites do for longer than until Synapse closes, and the security log are plain files in %LOCALAPPDATA%\Synapse. History is kept for 90 days, and the newest 5,000 visits however old. The security log has times, kinds of event and at most a site's name: no full addresses, and nothing you typed.</p>
+<p>The icons of the sites you opened are kept there too, so that lists can show them; they are deleted with the history, except those of sites you bookmarked or put on the New Tab or at the side. Each comes from the page that has it, when you open it: Synapse asks no other service for icons, and tells no one which sites you list.</p>
+<p>What you save in the Password Manager is one file there, vault.bin, which Windows encrypts for your account on this PC: passwords, contact info, cards, email aliases, and the sites never asked about. Another account or PC cannot open it, but a program that runs as you can ask Windows to. A page is given one of them only when you choose it, and a password only on the site it was saved for. A copied password comes off the clipboard after 30 seconds and is kept out of the clipboard's history. Microsoft's engine saves none of it.</p>
+<p>Cookies, site data and the cache of live pages are in the WebView2 folder there, which Microsoft's engine keeps. Delete browsing data, in Settings, clears both places, and what you saved only when you check it.</p>
+<h2>Private windows</h2>
+<p>What you do in a private window is kept in memory and is gone when the last private window closes: its cookies and site data, its tabs, its list of downloads, what you let sites do, how the shield treats them and how far you zoomed. Its pages are not in the history, the session or the security log, and what you type in its address bar is not sent for suggestions. What stays is what you mean to keep: files you download, bookmarks and settings. A saved password can be filled in there when you choose it, and none is saved. Websites, your network and your search engine still see what they see from any window.</p>
+<h2>What you import</h2>
+<p>Another browser's files are read when you press Import for it, from a copy in Windows' folder for temporary files that is deleted at once, and nothing in them is changed. Its name and those of its profiles are looked up when the list shows. Of a passwords file Synapse keeps what goes into the Password Manager; the file itself is yours to delete.</p>
+<h2>What is sent, and to whom</h2>
+<p>The websites you open get what any browser sends them. What you search for goes to the search engine chosen in Settings.</p>
+<p>While you type in the address bar, that engine is asked what others commonly search for: it gets what you have typed so far, and your IP address, but no cookies. Nothing that looks like an address, a file, a user name or a device on your own network is ever sent. When you click the address bar Synapse connects to the engine beforehand, without sending what you type. Show search suggestions, in Settings, turns both off. What is suggested is not kept.</p>
+<p>A New Tab with a photograph fetches it from Wikimedia Commons once, and keeps it. One that shows the weather asks Open-Meteo for it by the coordinates of the city you chose, no more than once in twenty minutes while it shows, and for cities by the name you type when you look for one. Both get your IP address and no cookies. The first New Tab has neither a photograph nor the weather, and private windows ask for nothing.</p>
+<p>What you ask Spark goes to Google as a search does, and the page that answers is Google's own, with its cookies.</p>
+<p>Translating a page or a selection sends it to Google Translate.</p>
+<p>An installed Synapse asks github.com, 15 seconds after it starts and every four hours, whether there is a newer version, and fetches one from there when you say so. github.com passes both on to GitHub's file server, release-assets.githubusercontent.com. GitHub gets your IP address and no cookies. Check for updates automatically, in Settings, turns the asking off.</p>
+<p>WebView2 is Microsoft's and makes connections of its own, such as SmartScreen's check of addresses and files; Microsoft's privacy statement covers those.</p>
+<h2>The shield</h2>
+<p>What it blocks, hides and refuses is written in nine filter lists. While it is on, Synapse looks for newer ones as often as each list asks, from twice a day to once a week, at easylist.to and, for uBlock Origin's, at ublockorigin.github.io, which GitHub runs. Both get your IP address and no cookies, and not what you visit: addresses are compared with the lists on this PC, where they are kept. Your own list is a file on this PC too. What it blocks is counted here and reported to no one. A page whose address is not secure is asked for securely first; which sites cannot do that is remembered until Synapse closes, and not written down. Links lose labels that tell one site where you came from, and pages are asked, by Global Privacy Control, not to sell or share your data. No site is told your location.</p>
+<p>Forget this site, in the shield's card, deletes its cookies and site data, history, permissions and settings; a password saved for it stays in the Password Manager. Microsoft's engine cannot delete one site's files from its cache; Delete browsing data does it for all of them.</p>
+<h2>This website</h2>
+<p>zynaps.site has no cookies, no analytics and no forms. GitHub Pages serves it, its fonts come from Google Fonts, and the newest version's number and file come from GitHub: those companies see your IP address, as any website you open does.</p>
+<h2>Contact</h2>
+<p>Write to <a href="mailto:support@zynaps.site">support@zynaps.site</a>.</p></article>
+</main>
+<footer><div class="wrap">
+<a class="brand" href="/"><img src="/logo.svg" alt="" width="1238" height="1735">Synapse</a>
+<div><h2>Browser</h2><ul><li><a data-download href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Download</a></li><li><a href="/#features">Features</a></li><li><a href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Release notes</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="/#install">Install</a></li><li><a href="/#questions">Questions</a></li><li><a href="mailto:support@zynaps.site">support@zynaps.site</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms and license</a></li></ul></div>
+<p class="fine">© 2026 Synapse. This site has no cookies and no analytics.</p>
+</div></footer>
+</body>
+</html>
