@@ -35,6 +35,9 @@ nav a:hover, footer a:hover { color: var(--green); }
 .btn.plain:hover { border-color: #0b0f0d59; }
 .btn i { width: 6px; height: 6px; border: solid; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); opacity: .6; }
 header .btn { padding: 8px 14px; }
+header .in { font-size: 14.5px; font-weight: 500; }
+header .in:hover { color: var(--green); }
+header .in + .btn { margin-left: -12px; }
 
 /* Hero */
 .hero { position: relative; height: 860px; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -142,7 +145,7 @@ footer .fine { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-t
 
 @media (max-width: 960px) {
   nav { display: none; }
-  header .btn { margin-left: auto; }
+  header .in { margin-left: auto; }
   .hero { height: auto; }
   .hero .wrap { padding-top: 48px; padding-bottom: 0; }
   .shot { position: relative; top: 0; left: 0; margin-top: 44px; width: 860px; border-radius: 10px 0 0 0; }

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com https://lfeqstrtewtsrxcbicoa.supabase.co; require-trusted-types-for 'script'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Account, Synapse</title>
+<meta name="description" content="Make or open your Synapse account. It is optional, and always has an authenticator.">
+<link rel="canonical" href="https://zynaps.site/account/">
+<meta property="og:title" content="Account, Synapse">
+<meta property="og:description" content="Make or open your Synapse account. It is optional, and always has an authenticator.">
+<meta property="og:image" content="https://zynaps.site/img/new-tab.png">
+<meta property="og:url" content="https://zynaps.site/account/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/account/account.css">
+<script src="/site.js" defer></script>
+<script src="/account/account.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="/"><img src="/logo.svg" alt="" width="1238" height="1735">Synapse</a>
+<nav aria-label="Main"><a href="/#features">Features</a><a href="/#install">Install</a><a href="/#questions">Questions</a><a href="/privacy/">Privacy</a></nav>
+<a class="in" href="/account/">Account</a>
+<a class="btn" data-download href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Download</a>
+</div></header>
+<main id="main" class="account">
+<noscript><p class="text">This page needs JavaScript.</p></noscript>
+
+<div class="gate" data-gate hidden>
+<div class="forms">
+
+<section data-view="signin" hidden>
+<h1>Sign in</h1>
+<p class="sub">New here? <button type="button" class="link" data-go="signup">Make an account</button></p>
+<form data-form="signin" novalidate>
+<label class="field"><span>Username or email</span><input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required><small data-note="login" aria-live="polite"></small></label>
+<label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required><small data-note="password" aria-live="polite"></small></label>
+<label class="field"><span>Code from your authenticator</span><input name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" required><small data-note="code" aria-live="polite">Without your phone, use a recovery code.</small></label>
+<p class="wrong" role="alert"></p>
+<button class="btn">Sign in</button>
+</form>
+<p class="sub"><button type="button" class="link" data-go="reset">I forgot my password</button></p>
+</section>
+
+<section data-view="signup" hidden>
+<ol class="stages" aria-label="Step 1 of 3"><li class="on">Details</li><li>Authenticator</li><li>Recovery codes</li></ol>
+<h1>Make an account</h1>
+<p class="sub">Have one? <button type="button" class="link" data-go="signin">Sign in</button></p>
+<form data-form="signup" novalidate>
+<div class="pair">
+<label class="field"><span>First name</span><input name="firstName" autocomplete="given-name" maxlength="60" required><small data-note="firstName" aria-live="polite"></small></label>
+<label class="field"><span>Last name</span><input name="lastName" autocomplete="family-name" maxlength="60" required><small data-note="lastName" aria-live="polite"></small></label>
+</div>
+<p class="hint">Your name is private. Only you see it, in your account.</p>
+<label class="field"><span>Username</span><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="24" required><small data-note="username" aria-live="polite">Yours for good: nobody else can ever take it.</small></label>
+<label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required><small data-note="email" aria-live="polite">Private too.</small></label>
+<label class="field"><span>Password</span><input name="password" type="password" autocomplete="new-password" required><small data-note="password" aria-live="polite">At least 8 characters. A few words together are strong.</small></label>
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<label class="field"><span>Password again</span><input name="confirm" type="password" autocomplete="new-password" required><small data-note="confirm" aria-live="polite"></small></label>
+<p class="wrong" role="alert"></p>
+<button class="btn">Go on to the authenticator <i></i></button>
+<p class="hint">What is kept, and for how long, is in the <a href="/privacy/#account">privacy page</a>. You have to be 13 or older, or the age your country asks for.</p>
+</form>
+</section>
+
+<section data-view="activate" hidden>
+<ol class="stages" aria-label="Step 2 of 3"><li class="done">Details</li><li class="on">Authenticator</li><li>Recovery codes</li></ol>
+<h1>Add your authenticator</h1>
+<p class="sub">Your account is made once a code from the app is right, and not before.</p>
+<div class="scan">
+<div class="qr" data-qr role="img" aria-label="QR code for your authenticator app"></div>
+<ol class="how">
+<li>Open an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or 2FAS.</li>
+<li>Choose to add an account, and scan the code.</li>
+<li>Type the 6 digits it shows.</li>
+</ol>
+</div>
+<p class="hint">Can't scan? Type this key into the app:</p>
+<div class="key"><code data-key></code><button type="button" class="btn plain" data-copy="key">Copy</button></div>
+<form data-form="activate" novalidate>
+<label class="field"><span>6-digit code</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required><small data-note="code" aria-live="polite"></small></label>
+<p class="wrong" role="alert"></p>
+<div class="acts"><button class="btn">Make my account</button><button type="button" class="btn plain" data-go="signup">Back</button></div>
+</form>
+<p class="hint">This step waits for 15 minutes.</p>
+</section>
+
+<section data-view="codes" hidden>
+<ol class="stages" aria-label="Step 3 of 3"><li class="done">Details</li><li class="done">Authenticator</li><li class="on">Recovery codes</li></ol>
+<h1>Save your recovery codes</h1>
+<p class="sub">If you lose your phone, one of these lets you in. Each works once, and they are shown only now.</p>
+<ul class="codes" data-codes></ul>
+<div class="acts"><button type="button" class="btn plain" data-copy="codes">Copy</button><button type="button" class="btn plain" data-save-codes>Download as a file</button></div>
+<button type="button" class="btn" data-codes-done>I saved my recovery codes</button>
+</section>
+
+<section data-view="reset" hidden>
+<h1>Set a new password</h1>
+<p class="sub">Both your authenticator and a recovery code are needed. <button type="button" class="link" data-go="signin">Back to sign in</button></p>
+<form data-form="reset" novalidate>
+<label class="field"><span>Username or email</span><input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required><small data-note="login" aria-live="polite"></small></label>
+<label class="field"><span>Code from your authenticator</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required><small data-note="code" aria-live="polite"></small></label>
+<label class="field"><span>Recovery code</span><input name="recovery" autocomplete="off" autocapitalize="characters" spellcheck="false" required><small data-note="recovery" aria-live="polite"></small></label>
+<label class="field"><span>New password</span><input name="password" type="password" autocomplete="new-password" required><small data-note="password" aria-live="polite"></small></label>
+<label class="field"><span>New password again</span><input name="confirm" type="password" autocomplete="new-password" required><small data-note="confirm" aria-live="polite"></small></label>
+<p class="wrong" role="alert"></p>
+<button class="btn">Set the password</button>
+</form>
+</section>
+
+</div>
+<aside><canvas data-wave="dark"></canvas><div>
+<h2>An account is optional.</h2>
+<p>Synapse works the same without one, and is just as safe.</p>
+<ul><li>A username that stays yours</li><li>Ready for the day the browser signs in, so your settings can follow you to a new PC</li><li>Always behind an authenticator, never a password alone</li></ul>
+</div></aside>
+</div>
+
+<div class="hub" data-hub hidden>
+<div class="who"><div class="face" data-face></div><div><h1 data-shown></h1><p>@<span data-username></span></p></div>
+<button type="button" class="btn plain" data-signout>Sign out</button></div>
+<div class="tabs" role="tablist" aria-label="Account"><button type="button" role="tab" id="t-profile" aria-controls="p-profile">Profile</button><button type="button" role="tab" id="t-security" aria-controls="p-security">Security</button><button type="button" role="tab" id="t-data" aria-controls="p-data">Privacy and data</button><i aria-hidden="true"></i></div>
+
+<section role="tabpanel" id="p-profile" aria-labelledby="t-profile" hidden>
+<form data-form="profile" novalidate>
+<div class="box"><h2>Picture</h2><p>Choose one of Synapse's waves, or a picture of your own.</p>
+<div class="faces" data-faces></div>
+<label class="btn plain">Choose a picture<input type="file" accept="image/png,image/jpeg,image/webp" data-picture></label><small data-note="avatar" aria-live="polite"></small></div>
+<div class="box"><h2>About you</h2><p>Only you can see your profile. Synapse has no public profiles.</p>
+<label class="field"><span>Display name</span><input name="displayName" maxlength="80" autocomplete="nickname"><small data-note="displayName" aria-live="polite"></small></label>
+<label class="field"><span>Bio</span><textarea name="bio" rows="3"></textarea><small data-note="bio" aria-live="polite"></small></label>
+<fieldset class="colours"><legend>Accent colour</legend><label><input type="radio" name="accent" value="green"><span>Green</span></label><label><input type="radio" name="accent" value="blue"><span>Blue</span></label><label><input type="radio" name="accent" value="violet"><span>Violet</span></label><label><input type="radio" name="accent" value="coral"><span>Coral</span></label><label><input type="radio" name="accent" value="ink"><span>Ink</span></label></fieldset></div>
+<div class="box"><h2>Your name</h2><p>Private. It is in no answer to anyone but you.</p>
+<div class="pair"><label class="field"><span>First name</span><input name="firstName" autocomplete="given-name" maxlength="60" required><small data-note="firstName" aria-live="polite"></small></label><label class="field"><span>Last name</span><input name="lastName" autocomplete="family-name" maxlength="60" required><small data-note="lastName" aria-live="polite"></small></label></div></div>
+<div class="save"><button class="btn">Save</button><span class="wrong" role="alert"></span><span class="fine" data-saved role="status"></span></div>
+</form>
+<div class="box"><h2>Your browser</h2>
+<div class="item"><div><b>Synapse <span data-version></span></b><p>The newest version for Windows.</p></div><a class="btn plain" data-download href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Download</a></div>
+<div class="item"><div><b>Signing in from the browser</b><p>Synapse does not use this account yet.</p></div><span class="soon">Coming later</span></div>
+<div class="item"><div><b>SynapseVPN</b><p>Not built yet.</p></div><span class="soon">Coming later</span></div></div>
+</section>
+
+<section role="tabpanel" id="p-security" aria-labelledby="t-security" hidden>
+<div class="box"><h2>Signing in</h2>
+<div class="item"><div><b>Authenticator</b><p>On since <span data-authenticator></span></p></div><button type="button" class="btn plain" data-do="authenticator">Replace</button></div>
+<div class="item"><div><b>Recovery codes</b><p data-left></p></div><button type="button" class="btn plain" data-do="codes">Make new ones</button></div>
+<div class="item"><div><b>Password</b><p>Set <span data-password></span></p></div><button type="button" class="btn plain" data-do="password">Change</button></div>
+<div class="item"><div><b>Email</b><p><span data-email></span> · not confirmed, as Synapse cannot send mail yet</p></div><button type="button" class="btn plain" data-do="email">Change</button></div></div>
+<div class="box"><h2>Where you are signed in</h2><p>A session ends when you close the tab, after 2 quiet hours, or after 12 hours.</p><div data-sessions></div>
+<button type="button" class="btn plain" data-others>Sign out everywhere else</button></div>
+</section>
+
+<section role="tabpanel" id="p-data" aria-labelledby="t-data" hidden>
+<div class="box"><h2>Who sees what</h2>
+<div class="item"><div><b>Only you</b><p>Your name, email, picture, bio and sessions.</p></div></div>
+<div class="item"><div><b>Anyone who tries it at sign-up</b><p>That your username, or your email address, is taken. Nothing else.</p></div></div>
+<div class="item"><div><b>Nobody</b><p>Your password and recovery codes. Only a scramble of them is kept, which cannot be turned back.</p></div></div>
+<p><a href="/privacy/#account">The privacy page</a> has the rest.</p></div>
+<div class="box"><h2>Take your data with you</h2><p>Everything in your account, as a JSON file.</p><button type="button" class="btn plain" data-export>Download my data</button></div>
+<div class="box danger"><h2>Delete the account</h2><p>At once and for good. Your username is not given to anyone else, nor to you again.</p><button type="button" class="btn plain" data-do="delete">Delete my account</button></div>
+</section>
+</div>
+
+<dialog data-dialog><form novalidate><h2></h2><p class="sub"></p><div data-inside></div><p class="wrong" role="alert"></p><div class="acts"><button class="btn"></button><button type="button" class="btn plain" data-cancel>Cancel</button></div></form></dialog>
+</main>
+<footer><div class="wrap">
+<a class="brand" href="/"><img src="/logo.svg" alt="" width="1238" height="1735">Synapse</a>
+<div><h2>Browser</h2><ul><li><a data-download href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Download</a></li><li><a href="/#features">Features</a></li><li><a href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Release notes</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="/#install">Install</a></li><li><a href="/#questions">Questions</a></li><li><a href="/account/">Account</a></li><li><a href="mailto:support@zynaps.site">support@zynaps.site</a></li></ul></div>
+<div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms and license</a></li></ul></div>
+<p class="fine">© 2026 Synapse. This site has no cookies and no analytics.</p>
+</div></footer>
+</body>
+</html>

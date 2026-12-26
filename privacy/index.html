@@ -25,13 +25,14 @@
 <header><div class="wrap">
 <a class="brand" href="/"><img src="/logo.svg" alt="" width="1238" height="1735">Synapse</a>
 <nav aria-label="Main"><a href="/#features">Features</a><a href="/#install">Install</a><a href="/#questions">Questions</a><a href="/privacy/">Privacy</a></nav>
+<a class="in" href="/account/">Account</a>
 <a class="btn" data-download href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Download</a>
 </div></header>
 <main id="main">
 <article class="text"><h1>Privacy</h1>
 <p class="date">The same text is in the browser, at synapse://privacy.</p>
 <h2>In short</h2>
-<p>Synapse has no account, no ads and no telemetry. It sends nothing about you to its makers.</p>
+<p>Synapse has no ads and no telemetry, and needs no account. It sends nothing about you to its makers.</p>
 <h2>What stays on this PC</h2>
 <p>The history, bookmarks, downloads list, open tabs, settings, the New Tab's shortcuts, notes, city and photographs, sites' zoom, the shield's count and its rules for sites, what you let sites do for longer than until Synapse closes, and the security log are plain files in %LOCALAPPDATA%\Synapse. History is kept for 90 days, and the newest 5,000 visits however old. The security log has times, kinds of event and at most a site's name: no full addresses, and nothing you typed.</p>
 <p>The icons of the sites you opened are kept there too, so that lists can show them; they are deleted with the history, except those of sites you bookmarked or put on the New Tab or at the side. Each comes from the page that has it, when you open it: Synapse asks no other service for icons, and tells no one which sites you list.</p>
@@ -53,14 +54,21 @@
 <p>What it blocks, hides and refuses is written in nine filter lists. While it is on, Synapse looks for newer ones as often as each list asks, from twice a day to once a week, at easylist.to and, for uBlock Origin's, at ublockorigin.github.io, which GitHub runs. Both get your IP address and no cookies, and not what you visit: addresses are compared with the lists on this PC, where they are kept. Your own list is a file on this PC too. What it blocks is counted here and reported to no one. A page whose address is not secure is asked for securely first; which sites cannot do that is remembered until Synapse closes, and not written down. Links lose labels that tell one site where you came from, and pages are asked, by Global Privacy Control, not to sell or share your data. No site is told your location.</p>
 <p>Forget this site, in the shield's card, deletes its cookies and site data, history, permissions and settings; a password saved for it stays in the Password Manager. Microsoft's engine cannot delete one site's files from its cache; Delete browsing data does it for all of them.</p>
 <h2>This website</h2>
-<p>zynaps.site has no cookies, no analytics and no forms. GitHub Pages serves it, its fonts come from Google Fonts, and the newest version's number and file come from GitHub: those companies see your IP address, as any website you open does.</p>
+<p>zynaps.site has no cookies and no analytics. GitHub Pages serves it, its fonts come from Google Fonts, and the newest version's number and file come from GitHub: those companies see your IP address, as any website you open does.</p>
+<h2 id="account">An account on this website</h2>
+<p>An account is optional, and the browser does not use it. If you make one, this is kept: your first and last name, username, email address, the display name, bio, picture and colour you choose, when you made the account and last changed its password and authenticator, and for each place you are signed in, the kind of browser and system and when it was used. Nobody but you is shown any of it. Someone who tries to sign up can learn that a username or an email address is taken.</p>
+<p>Your password and recovery codes are kept only as hashes, which cannot be turned back. The secret of your authenticator is encrypted, with a key that is not in the database. To stop guessing, tries are counted under a scrambled form of your IP address or username.</p>
+<p>A sign-up that is not finished with an authenticator is no account. It lapses after 15 minutes, and is deleted at the next sign-up after that.</p>
+<p>The data is in Ireland, with Supabase, which runs the server for us. Its own logs have the IP addresses of requests for a short time. It is used to run your account and for nothing else, and is not sold or given to anyone.</p>
+<p>In your account you can correct your data, download it, and delete the account, which removes it at once; copies in Supabase's backups go as those are replaced. What stays is a scrambled form of the username, so that nobody can take it. You can also write to us, or complain to your data protection authority, which in Denmark is Datatilsynet.</p>
+<p>You have to be at least 13 to make an account, or older where your country asks for it.</p>
 <h2>Contact</h2>
 <p>Write to <a href="mailto:support@zynaps.site">support@zynaps.site</a>.</p></article>
 </main>
 <footer><div class="wrap">
 <a class="brand" href="/"><img src="/logo.svg" alt="" width="1238" height="1735">Synapse</a>
 <div><h2>Browser</h2><ul><li><a data-download href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Download</a></li><li><a href="/#features">Features</a></li><li><a href="https://github.com/zynaps-site/SynapseBrowser-releases/releases/latest">Release notes</a></li></ul></div>
-<div><h2>Help</h2><ul><li><a href="/#install">Install</a></li><li><a href="/#questions">Questions</a></li><li><a href="mailto:support@zynaps.site">support@zynaps.site</a></li></ul></div>
+<div><h2>Help</h2><ul><li><a href="/#install">Install</a></li><li><a href="/#questions">Questions</a></li><li><a href="/account/">Account</a></li><li><a href="mailto:support@zynaps.site">support@zynaps.site</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms and license</a></li></ul></div>
 <p class="fine">© 2026 Synapse. This site has no cookies and no analytics.</p>
 </div></footer>

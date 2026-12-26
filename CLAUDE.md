@@ -12,6 +12,11 @@ SynapseWAVEs and the old Synapse Browser tab are gone from it; don't bring them 
 - DNS at Namecheap: four A records to GitHub (185.199.108–111.153) and `www` CNAME to `davidtg08.github.io`.
 - Always `git pull` before editing: the site is edited from more than one computer.
 
+## Accounts
+- `account/` is the page for signing up, signing in and the profile. The service is in `synapse-core`, in `account/`, and runs on Supabase; its README says how to try both on one PC.
+- An account is optional, and always has an authenticator. The browser does not use it yet: promise nothing that it would do.
+- The page makes its own QR code (`account/qr.js`): an authenticator's secret goes to no other service. Build the page with DOM calls only; its policy refuses HTML from text.
+
 ## Look
 - After mintlify.com's layout: white, hairline frame, serif headline, black square buttons, pale cards, flowing green lines. The logo, wave, text and pictures are Synapse's own; take none of Mintlify's.
 - Inter and Newsreader from Google Fonts.
