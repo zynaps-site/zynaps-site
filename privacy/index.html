@@ -32,7 +32,7 @@
 <article class="text"><h1>Privacy</h1>
 <p class="date">The same text is in the browser, at synapse://privacy.</p>
 <h2>In short</h2>
-<p>Synapse has no ads and no telemetry, and needs no account. It sends nothing about you to its makers.</p>
+<p>Synapse has no ads and no telemetry, and needs no account. Without one it sends nothing about you to its makers.</p>
 <h2>What stays on this PC</h2>
 <p>The history, bookmarks, downloads list, open tabs, settings, the New Tab's shortcuts, notes, city and photographs, sites' zoom, the shield's count and its rules for sites, what you let sites do for longer than until Synapse closes, and the security log are plain files in %LOCALAPPDATA%\Synapse. History is kept for 90 days, and the newest 5,000 visits however old. The security log has times, kinds of event and at most a site's name: no full addresses, and nothing you typed.</p>
 <p>The icons of the sites you opened are kept there too, so that lists can show them; they are deleted with the history, except those of sites you bookmarked or put on the New Tab or at the side. Each comes from the page that has it, when you open it: Synapse asks no other service for icons, and tells no one which sites you list.</p>
@@ -55,8 +55,10 @@
 <p>Forget this site, in the shield's card, deletes its cookies and site data, history, permissions and settings; a password saved for it stays in the Password Manager. Microsoft's engine cannot delete one site's files from its cache; Delete browsing data does it for all of them.</p>
 <h2>This website</h2>
 <p>zynaps.site has no cookies and no analytics. GitHub Pages serves it, its fonts come from Google Fonts, and the newest version's number and file come from GitHub: those companies see your IP address, as any website you open does.</p>
-<h2 id="account">An account on this website</h2>
-<p>An account is optional, and the browser does not use it. If you make one, this is kept: your first and last name, username, email address, the display name, bio, picture and colour you choose, when you made the account and last changed its password and authenticator, and for each place you are signed in, the kind of browser and system and when it was used. Nobody but you is shown any of it. Someone who tries to sign up can learn that a username or an email address is taken.</p>
+<h2 id="account">An account</h2>
+<p>An account is optional: Synapse works the same without one. If you make one, on this website or in the browser, this is kept: your first and last name, username, email address, the display name, bio, picture and colour you choose, when you made the account and last changed its password and authenticator, and for each place you are signed in, the kind of browser and system and when it was used. Nobody but you is shown any of it. Someone who tries to sign up can learn that a username or an email address is taken.</p>
+<p>For each PC you sign in on with Synapse, its name, which you can change, and when it was last used are kept. In the browser, two more things are kept only if you turn them on. Your settings: theme, search engine, start page, New Tab design, bars and privacy choices. And a copy of each PC's bookmarks, with their addresses, names and folders, so that you can look at them on your other PCs and choose which to take. They stay until you turn that off, remove the PC, delete the settings kept, or delete the account. History, open tabs, passwords saved in the browser, cookies, notes and choices for single sites are never sent.</p>
+<p>The settings and bookmarks kept are encrypted by the service before they go in its database, and the service holds the key. This is not end-to-end encryption: we could be made to read them.</p>
 <p>Your password and recovery codes are kept only as hashes, which cannot be turned back. The secret of your authenticator is encrypted, with a key that is not in the database. To stop guessing, tries are counted under a scrambled form of your IP address or username.</p>
 <p>A sign-up that is not finished with an authenticator is no account. It lapses after 15 minutes, and is deleted at the next sign-up after that.</p>
 <p>The data is in Ireland, with Supabase, which runs the server for us. Its own logs have the IP addresses of requests for a short time. It is used to run your account and for nothing else, and is not sold or given to anyone.</p>

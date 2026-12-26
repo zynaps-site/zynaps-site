@@ -244,6 +244,10 @@ function fill() {
   $('[data-sessions]').replaceChildren(...me.sessions.map((s) => make('div', { className: 'item' },
     make('div', {}, make('b', {}, s.device), make('p', {}, s.this ? 'This tab' : `Last used ${moment(s.lastUsed)}`)),
     ...(s.this ? [] : [make('button', { type: 'button', className: 'btn plain', onclick: () => act(() => ask('end-session', { id: s.id })) }, 'Sign out')]))));
+  $('[data-pcs-box]').hidden = !me.pcs.length;
+  $('[data-pcs]').replaceChildren(...me.pcs.map((p) => make('div', { className: 'item' },
+    make('div', {}, make('b', {}, p.name), make('p', {}, p.bookmarks === null ? 'No bookmarks kept' : `${p.bookmarks} bookmark${p.bookmarks === 1 ? '' : 's'} kept, ${day(p.bookmarksAt)}`)),
+    make('button', { type: 'button', className: 'btn plain', ariaLabel: `Remove ${p.name}`, onclick: () => act(() => ask('pc-forget', { pc: p.id })) }, 'Remove'))));
 }
 function faces() {
   const kinds = Object.keys(FACES);

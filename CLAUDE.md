@@ -14,7 +14,7 @@ SynapseWAVEs and the old Synapse Browser tab are gone from it; don't bring them 
 
 ## Accounts
 - `account/` is the page for signing up, signing in and the profile. The service is in `synapse-core`, in `account/`, and runs on Supabase; its README says how to try both on one PC.
-- An account is optional, and always has an authenticator. The browser does not use it yet: promise nothing that it would do.
+- An account is optional, and always has an authenticator. From 0.2.1 the browser signs in too: settings go along and each PC's bookmarks are kept only if the user turns that on. The account pages in the browser (`browser/src/hub.syn` there) say and look the same; change both.
 - The page makes its own QR code (`account/qr.js`): an authenticator's secret goes to no other service. Build the page with DOM calls only; its policy refuses HTML from text.
 
 ## Look
